@@ -84,11 +84,11 @@ export function buildOgImageMetadata(
   };
 }
 
-/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: virastack/social, `media/og`). */
+/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: virastack/social, `media/post-template/objects/render-og.mjs`, output in `media/og/v2`). */
 export type OgLandingId =
   "home" | "academy" | "start" | "ai" | "mask" | "password" | "address" | "guide";
 
-/** Open Graph + Twitter image fields for a landing page, from the pre-rendered dark lockup card. */
+/** Open Graph + Twitter image fields for a landing page, from the pre-rendered 3D product-colour card. */
 export function buildLandingOgImageMetadata(
   locale: string,
   id: OgLandingId,
