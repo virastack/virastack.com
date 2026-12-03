@@ -115,7 +115,7 @@ export function buildOgImageMetadata(
   };
 }
 
-/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: virastack/social, `media/post-template/objects/render-og.mjs`, output in `media/og/v2`). */
+/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: virastack/social, `media/post-template/objects/render-og.mjs`, output in `media/og`). */
 export type OgLandingId =
   "home" | "academy" | "start" | "ai" | "mask" | "password" | "address" | "guide";
 
