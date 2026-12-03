@@ -4,6 +4,8 @@ import type { BrandPaletteId } from "@/config/brand-palettes.config";
 import { brandPalettes } from "@/config/brand-palettes.config";
 import { siteConfig } from "@/config/site.config";
 
+import { routing } from "@/i18n/routing";
+
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
 /** Pre-rendered landing cards are 2:1 (X large card and GitHub social preview). */
@@ -47,9 +49,16 @@ export type OgImageParams = {
   description?: string;
   /** Background colour + product name in the lockup. */
   product?: BrandPaletteId;
-  /** Footer path after virastack.com (e.g. "/start"). */
+  /** Footer path after virastack.com, without the locale prefix (e.g. "/start"). */
   path?: string;
+  /** Page locale; a non-default locale prefixes the footer path (e.g. "/tr/start"). */
+  locale?: string;
 };
+
+function localizedPath(path: string | undefined, locale: string | undefined): string | undefined {
+  if (!locale || locale === routing.defaultLocale) return path;
+  return `/${locale}${path ?? ""}`;
+}
 
 function findPalette(product?: string | null) {
   return product ? brandPalettes.find((item) => item.id === product) : undefined;
@@ -72,7 +81,8 @@ export function buildOgImagePath(params: OgImageParams = {}): string {
   if (params.title) search.set("title", params.title);
   if (params.description) search.set("description", params.description);
   if (params.product) search.set("product", params.product);
-  if (params.path) search.set("path", params.path);
+  const path = localizedPath(params.path, params.locale);
+  if (path) search.set("path", path);
 
   const query = search.toString();
   return query ? `/og?${query}` : "/og";
@@ -92,9 +102,9 @@ export function buildOgImages(
   ];
 }
 
-/** Open Graph + Twitter image fields for page metadata. */
+/** Open Graph + Twitter image fields for page metadata. `locale` is required so Turkish cards show "/tr". */
 export function buildOgImageMetadata(
-  params: OgImageParams = {},
+  params: OgImageParams & { locale: string },
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const images = buildOgImages(params);
   const twitterImage = buildOgImagePath(params);

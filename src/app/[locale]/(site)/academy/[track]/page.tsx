@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${trackTitle} · ${siteConfig.name} Academy`;
   const path = `/academy/${track.slug}`;
   const og = buildOgImageMetadata({
+    locale,
     title: trackTitle,
     description,
     product: "academy",

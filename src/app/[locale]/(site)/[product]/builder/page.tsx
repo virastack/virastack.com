@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = t("description");
   const path = `${product.href}/builder`;
   const og = buildOgImageMetadata({
+    locale,
     title: t("title"),
     description,
     product: "start",

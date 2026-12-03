@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${tSeo("guidePlay")} · ${siteConfig.name} ${name}`;
   const description = t("guideMeta");
   const og = buildOgImageMetadata({
+    locale,
     title: name,
     description,
     product: "guide",

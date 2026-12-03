@@ -76,6 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
   const description = page.description;
   const og = buildOgImageMetadata({
+    locale,
     title: page.title,
     description,
     product: productParam,

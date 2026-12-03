@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = t("title");
   const description = t("description");
-  const og = buildOgImageMetadata({ title, description, path: "/releases" });
+  const og = buildOgImageMetadata({ locale, title, description, path: "/releases" });
 
   return {
     title,

@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { title, summary: description } = getReleaseCopy(release, locale);
   const path = getReleaseHref(release);
-  const og = buildOgImageMetadata({ title, description, path });
+  const og = buildOgImageMetadata({ locale, title, description, path });
 
   return {
     title,

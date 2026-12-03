@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   ).replace(/\[\^\d+\]/g, "");
   const path = `/academy/${trackSlug}/${lessonSlug}`;
   const og = buildOgImageMetadata({
+    locale,
     title: document?.frontmatter.title ?? lookup.entry.lesson.title,
     description,
     product: "academy",
