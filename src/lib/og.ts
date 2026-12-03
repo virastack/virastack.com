@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
-import type { ProductId } from "@/types/product.types";
+import type { BrandPaletteId } from "@/config/brand-palettes.config";
 import { brandPalettes } from "@/config/brand-palettes.config";
-import { isProductId } from "@/config/products.config";
 import { siteConfig } from "@/config/site.config";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
@@ -10,38 +9,60 @@ export const OG_SIZE = { width: 1200, height: 630 } as const;
 /** Pre-rendered landing cards are 2:1 (X large card and GitHub social preview). */
 export const LANDING_OG_SIZE = { width: 1280, height: 640 } as const;
 
-export const OG_COLORS = {
-  background: "#f7f7f2",
-  foreground: "#161616",
-  muted: "#6b6b6b",
-  brandBar: "#161616",
-} as const;
+export type OgTheme = {
+  /** Radial gradient stops, light to dark. */
+  gradient: readonly [string, string, string];
+  ink: string;
+  muted: string;
+  /** Which mono lockup reads on the gradient. */
+  mark: "white" | "black";
+};
+
+const LIGHT_INK = { ink: "#ffffff", muted: "rgba(255,255,255,0.85)", mark: "white" } as const;
+
+/**
+ * Card backgrounds per product. The 3D landing cards (virastack/social,
+ * `media/post-template/objects/render-og.mjs`) use the same stops: change both together.
+ */
+const OG_THEMES: Record<BrandPaletteId | "virastack", OgTheme> = {
+  virastack: { gradient: ["#1fd6c0", "#00a08d", "#007a6d"], ...LIGHT_INK },
+  academy: { gradient: ["#27b4ff", "#0084d1", "#0068ad"], ...LIGHT_INK },
+  start: { gradient: ["#16c763", "#009a46", "#007a36"], ...LIGHT_INK },
+  ai: { gradient: ["#ea4dff", "#c112d8", "#8f00a6"], ...LIGHT_INK },
+  mask: { gradient: ["#7a6dff", "#4f39f6", "#3a22d4"], ...LIGHT_INK },
+  password: { gradient: ["#7a6dff", "#4f39f6", "#3a22d4"], ...LIGHT_INK },
+  address: { gradient: ["#7a6dff", "#4f39f6", "#3a22d4"], ...LIGHT_INK },
+  // White text fails contrast on amber, so Guide uses dark ink.
+  guide: {
+    gradient: ["#ffd65c", "#ffb900", "#e89a00"],
+    ink: "#1f1600",
+    muted: "rgba(31,22,0,0.8)",
+    mark: "black",
+  },
+};
 
 export type OgImageParams = {
   /** Page / product headline shown large (e.g. "Start", "About"). */
   title?: string;
   description?: string;
-  /** Product accent + bold product name under ViraStack. */
-  product?: ProductId;
+  /** Background colour + product name in the lockup. */
+  product?: BrandPaletteId;
   /** Footer path after virastack.com (e.g. "/start"). */
   path?: string;
 };
 
-export function getOgAccent(product?: string | null): string {
-  if (!product || !isProductId(product)) {
-    return OG_COLORS.brandBar;
-  }
+function findPalette(product?: string | null) {
+  return product ? brandPalettes.find((item) => item.id === product) : undefined;
+}
 
-  const palette = brandPalettes.find((item) => item.id === product);
-  return palette?.hex ?? OG_COLORS.brandBar;
+/** Card theme for a product id from the query string; unknown ids get the ViraStack teal. */
+export function getOgTheme(product?: string | null): OgTheme {
+  const palette = findPalette(product);
+  return palette ? OG_THEMES[palette.id] : OG_THEMES.virastack;
 }
 
 export function getOgProductName(product?: string | null): string | null {
-  if (!product || !isProductId(product)) {
-    return null;
-  }
-
-  return brandPalettes.find((item) => item.id === product)?.productName ?? null;
+  return findPalette(product)?.productName ?? null;
 }
 
 /** Relative OG image URL resolved via `metadataBase`. */

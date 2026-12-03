@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("productTitle", { product: palette.productName });
   const description = t("description");
   const path = `/releases/${palette.id}`;
-  const og = buildOgImageMetadata({ title, description, path });
+  const og = buildOgImageMetadata({ title, description, product: palette.id, path });
   const hasNotes = getReleases().some((release) =>
     release.products.some((item) => item.id === palette.id),
   );

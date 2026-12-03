@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const og = buildOgImageMetadata({
     title: document?.frontmatter.title ?? lookup.entry.lesson.title,
     description,
+    product: "academy",
     path,
   });
 

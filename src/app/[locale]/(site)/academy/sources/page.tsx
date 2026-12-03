@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const og = buildOgImageMetadata({
     title: t("sourcesTitle"),
     description,
+    product: "academy",
     path,
   });
 
