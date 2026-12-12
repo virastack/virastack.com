@@ -47,6 +47,55 @@ export type ReleaseImage = {
 
 const releases: readonly Release[] = [
   {
+    id: "ai-2-3-0",
+    date: "2026-12-12",
+    products: [{ id: "ai", version: "2.3.0" }],
+    sources: [
+      { title: "Data Security (Next.js)", url: "https://nextjs.org/docs/app/guides/data-security" },
+      {
+        title: "Backend for Frontend (Next.js)",
+        url: "https://nextjs.org/docs/app/guides/backend-for-frontend",
+      },
+      {
+        title: "Server Functions (TanStack Start)",
+        url: "https://tanstack.com/start/latest/docs/framework/react/guide/server-functions",
+      },
+      {
+        title: "Import Protection (TanStack Start)",
+        url: "https://tanstack.com/start/latest/docs/framework/react/guide/import-protection",
+      },
+    ],
+    commits: [
+      {
+        repo: "virastack/ai",
+        hash: "8c788cf46c020f1e462aa76c40c4f533acffd58c",
+        title: "Define features, add server/ folders and server-side auth",
+      },
+    ],
+    copy: {
+      en: {
+        title: "What a feature is, and a place for server code",
+        summary:
+          "The rules now define a feature as one business domain and add server/ folders, so agents stop packing a whole app into one feature.",
+        whatChanged:
+          '- **What a feature is:** One business domain, named after its entity (`users`, `projects`) or its capability (`auth`, `billing`). A page is not a feature: routes compose features. A query belongs to the feature of the entity it returns. Page and layer names such as `dashboard`, `home` and `common` are banned.\n- **`server/` folders:** `features/<feature>/server/` for a feature\'s server code and `src/server/` for shared clients built with secrets (database, cache, auth, API) and session helpers, with no queries or business logic. Files end in `.server.ts`. On [Next.js](badge:nextjs) they also start with `import "server-only"`; on [TanStack Start](badge:tanstack-start) import protection keeps them out of the client bundle.\n- **`lib/` is browser-safe:** A file that reads a secret, the database, cookies or request headers moves to `server/`. A library with a browser and a server client gets one file in each.\n- **Database:** With its own database, the client and every query live only in `server/`. With an external API, the api layer calls it, or `server/` does when the call needs the session.\n- **Auth:** `src/lib/api.ts` reads only browser state. Server-side auth uses a second `createApi` instance in `src/server/api.server.ts` that forwards only the auth cookie or token. Auth never goes in per-call `headers`, and tokens never enter a `queryKey`.\n- **[Next.js](badge:nextjs):** Server Components call `server/` directly, never their own Route Handlers, and prefetch with a `server/` function as `queryFn`. Server Actions call `server/` instead of querying the database.\n- **[TanStack Start](badge:tanstack-start):** Server functions live in `*.functions.ts` files in `api/`. Their handlers call `server/` and read the request with `getRequest()` or `getRequestHeader()`.',
+        why: '- **One giant feature:** In a large project built with the rules, the agent put the whole app into one feature. The rules never said what a feature is, and "features never import each other" made one big feature the easiest path.\n- **No place for server code:** There was no folder for shared server code, so server files stayed inside the feature, and server-only files sat in `lib/` next to code that runs in the browser.\n- **Following the frameworks:** [Next.js](badge:nextjs) recommends a server-only data access layer and fetching in Server Components from the source, not through Route Handlers. [TanStack Start](badge:tanstack-start) recommends `*.functions.ts` and `*.server.ts` files and blocks `*.server.*` files from the client bundle.\n- **Limits:** We checked the rules against the framework docs and with the package tests. We have not yet built a large project with them to see whether agents split features as intended.',
+        migration:
+          "**Run `npx @virastack/ai init` to update the rules.** Your code keeps working. To follow the new rules in an existing project, move server-only files from `src/lib/` to `src/server/` with the `.server.ts` suffix, and split a feature that holds more than one domain.",
+      },
+      tr: {
+        title: "Feature'ın tanımı ve sunucu kodu için bir yer",
+        summary:
+          "Kurallar artık feature'ı tek bir iş alanı olarak tanımlıyor ve server/ klasörleri ekliyor; agent'lar artık tüm uygulamayı tek bir feature'a toplamıyor.",
+        whatChanged:
+          "- **Feature nedir:** Tek bir iş alanı; adını entity'sinden (`users`, `projects`) ya da yeteneğinden (`auth`, `billing`) alır. Sayfa feature değildir: route'lar feature'ları birleştirir. Bir sorgu, döndürdüğü entity'nin feature'ına aittir. `dashboard`, `home` ve `common` gibi sayfa ve katman adları yasak.\n- **`server/` klasörleri:** Feature'ın sunucu kodu için `features/<feature>/server/`, secret ile kurulan paylaşılan client'lar (veritabanı, cache, auth, API) ve session yardımcıları için `src/server/`; burada sorgu ve iş mantığı olmaz. Dosyalar `.server.ts` ile biter. [Next.js](badge:nextjs)'te ayrıca `import \"server-only\"` ile başlar; [TanStack Start](badge:tanstack-start)'ta import protection onları client bundle'ının dışında tutar.\n- **`lib/` tarayıcıda güvenle çalışır:** Secret, veritabanı, cookie ya da request header okuyan dosya `server/`'a taşınır. Hem tarayıcı hem sunucu client'ı olan kütüphane her biri için ayrı bir dosya alır.\n- **Veritabanı:** Projenin kendi veritabanı varsa client ve tüm sorgular yalnızca `server/` içinde durur. Dış API'yi api katmanı çağırır; çağrı session gerektiriyorsa `server/` çağırır.\n- **Auth:** `src/lib/api.ts` yalnızca tarayıcıdaki durumu okur. Sunucu tarafında auth, `src/server/api.server.ts` içindeki ikinci bir `createApi` ile yapılır ve yalnızca auth cookie'sini ya da token'ı iletir. Auth asla çağrı başına `headers` ile geçirilmez, token asla `queryKey`'e girmez.\n- **[Next.js](badge:nextjs):** Server Component'ler `server/`'ı doğrudan çağırır, kendi Route Handler'larını asla çağırmaz; prefetch'te `queryFn` olarak `server/` fonksiyonu kullanılır. Server Action'lar veritabanını sorgulamak yerine `server/`'ı çağırır.\n- **[TanStack Start](badge:tanstack-start):** Server function'lar `api/` içinde `*.functions.ts` dosyalarında durur. Handler'ları `server/`'ı çağırır ve request'i `getRequest()` ya da `getRequestHeader()` ile okur.",
+        why: "- **Tek dev feature:** Kurallarla geliştirilen büyük bir projede agent tüm uygulamayı tek bir feature'a koydu. Kurallar feature'ın ne olduğunu söylemiyordu ve \"feature'lar birbirini import etmez\" kuralı tek büyük feature'ı en kolay yol yapıyordu.\n- **Sunucu kodu için yer yoktu:** Paylaşılan sunucu kodu için bir klasör olmadığından sunucu dosyaları feature'ın içinde kaldı; yalnızca sunucuda çalışan dosyalar da `lib/`'te tarayıcıda çalışan kodun yanında duruyordu.\n- **Framework'leri izliyoruz:** [Next.js](badge:nextjs), yalnızca sunucuda çalışan bir veri erişim katmanı ve Server Component'lerde verinin Route Handler üzerinden değil kaynağından alınmasını öneriyor. [TanStack Start](badge:tanstack-start), `*.functions.ts` ve `*.server.ts` dosyalarını öneriyor ve `*.server.*` dosyalarını client bundle'ından engelliyor.\n- **Sınırlar:** Kuralları framework dokümanlarına ve paket testlerine göre kontrol ettik. Agent'ların feature'ları beklendiği gibi bölüp bölmediğini görmek için bu kurallarla henüz büyük bir proje geliştirmedik.",
+        migration:
+          "**Kuralları güncellemek için `npx @virastack/ai init` çalıştır.** Kodun çalışmaya devam eder. Mevcut projede yeni kurallara uymak için yalnızca sunucuda çalışan dosyaları `.server.ts` uzantısıyla `src/lib/`'ten `src/server/`'a taşı ve birden fazla iş alanı taşıyan feature'ı böl.",
+      },
+    },
+  },
+  {
     id: "mask-2-4-0",
     date: "2026-11-16",
     products: [{ id: "mask", version: "2.4.0" }],
