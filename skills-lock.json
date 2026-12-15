@@ -1,17 +1,19 @@
 {
-  "version": 1,
   "skills": {
     "emil-design-eng": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "computedHash": "41b0a4dc1a27164fe297845a6c6850a39e9242c42c9be999967fcee9df2c5974"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "make-interfaces-feel-better": {
-      "source": "jakubkrehel/make-interfaces-feel-better",
-      "sourceType": "github",
+      "commit": "10f53d8368fdb7c28c3116ce33dc337d29a3e034",
+      "computedHash": "076aa566b86b44e1691a4167ea88a85d6853c5f2eb00c39cc719ce5fa21d0731",
       "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
-      "computedHash": "c8b15b529e088a318b2d3c17f0a97e15a7b1ce9ddab8bbdf9209e6ab7315cbde"
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
