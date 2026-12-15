@@ -23,8 +23,8 @@ export type OgTheme = {
 const LIGHT_INK = { ink: "#ffffff", muted: "rgba(255,255,255,0.85)", mark: "white" } as const;
 
 /**
- * Card backgrounds per product. The 3D landing cards (virastack/social,
- * `media/post-template/objects/render-og.mjs`) use the same stops: change both together.
+ * Card backgrounds per product. The 3D landing cards (private omergulcicek/skills,
+ * `brand-designer/renderers/objects/render-og.mjs`) use the same stops: change both together.
  */
 const OG_THEMES: Record<BrandPaletteId | "virastack", OgTheme> = {
   virastack: { gradient: ["#1fd6c0", "#00a08d", "#007a6d"], ...LIGHT_INK },
@@ -115,7 +115,7 @@ export function buildOgImageMetadata(
   };
 }
 
-/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: virastack/social, `media/post-template/objects/render-og.mjs`, output in `media/og`). */
+/** Pages that ship a pre-rendered card in `public/og-images/<locale>/<id>.png` (source: private omergulcicek/skills, `brand-designer/renderers/objects/render-og.mjs`, output in `out/og`). */
 export type OgLandingId =
   "home" | "academy" | "start" | "ai" | "mask" | "password" | "address" | "guide";
 
